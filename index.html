@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathanael Park | Senior Automation Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#173d42;--sage:#669b87;--sage-dark:#4f8370;--taupe:#c2b6aa;--ink:#262626}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Roboto,system-ui,sans-serif;color:var(--ink);line-height:1.5;background:#fff}
+  h1,h2,h3,.eyebrow,.brand{font-family:Poppins,system-ui,sans-serif}
+  a{color:inherit}
+  h2{font-size:clamp(28px,4vw,44px);text-transform:uppercase;text-align:center;line-height:1.15}
+  section{padding:52px 24px}
+  .wrap{max-width:1080px;margin:0 auto}
+
+  header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:18px 28px;background:var(--teal);color:#fff}
+  .brand{font-weight:700;font-size:22px;text-decoration:none}
+  nav{display:flex;gap:6px 24px;flex-wrap:wrap}
+  nav a{text-decoration:none;font-size:16px}
+  nav a:hover{text-decoration:underline}
+
+  section.hero{background:var(--teal);color:#fff;padding:16px 24px 44px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:20px}
+  .panels svg{display:block;width:100%;aspect-ratio:3/4;border-radius:10px}
+  .panels svg:nth-child(even){transform:translateY(20px)}
+  .eyebrow{color:#8fd0b5;letter-spacing:.3em;font-size:16px;font-weight:600;text-transform:uppercase}
+  h1{font-size:clamp(38px,6vw,68px);line-height:1.05;text-transform:uppercase;margin:6px 0 20px}
+  .lede{font-size:clamp(18px,2vw,22px)}
+  .open{margin-top:10px;color:#a9c4c2}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;list-style:none}
+  .stats li{background:rgba(255,255,255,.08);border-radius:10px;padding:16px;font-size:14px;color:#cfdedc;text-align:center}
+  .stats strong{display:block;font:700 28px Poppins,system-ui,sans-serif;color:#fff}
+  .btn{display:inline-block;border:0;border-radius:8px;background:var(--sage);color:#fff;font:700 20px Roboto,system-ui,sans-serif;text-transform:uppercase;text-decoration:none;padding:20px 48px;cursor:pointer}
+  .btn:hover{background:var(--sage-dark)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .intro .btn{margin-top:28px}
+
+  .dark{background:#0f2d31;color:#fff}
+  .carousel{display:flex;align-items:center;gap:16px;margin-top:28px}
+  .arrow{background:none;border:0;color:#fff;font-size:56px;line-height:1;cursor:pointer;padding:8px 12px}
+  .arrow:disabled{opacity:.2;cursor:default}
+  .track{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;flex:1;padding-bottom:40px}
+  .track::-webkit-scrollbar{display:none}
+  .card{flex:0 0 calc(50% - 20px);max-height:440px;scroll-snap-align:start;position:relative;aspect-ratio:1;cursor:pointer}
+  .card svg{width:100%;height:100%;display:block}
+  .overlay{position:absolute;inset:0;background:rgba(20,48,56,.93);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px 28px 44px;text-align:center;font-size:16px;line-height:1.4;opacity:0;transition:opacity .25s;overflow-y:auto}
+  .card:hover .overlay,.card:focus .overlay,.card.show .overlay{opacity:1}
+  .caption{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);background:#000;width:max-content;max-width:92%;padding:14px 26px;text-align:center}
+  .caption strong{display:block;font-weight:500;font-size:17px}
+  .caption span{font-size:14px;color:#bbb}
+  .title-row{display:flex;justify-content:center;align-items:center;gap:12px;position:relative}
+  .tip button{display:block;background:none;border:0;cursor:pointer;width:48px;border-radius:8px}
+  .tip svg{display:block;width:100%}
+  .bubble{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:max-content;max-width:100%;margin-top:8px;background:#fff;color:var(--teal);border-radius:24px;padding:10px 20px;font-size:15px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);visibility:hidden;opacity:0;transition:.2s;z-index:3}
+  .tip:hover .bubble,.tip:focus-within .bubble{visibility:visible;opacity:1}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+  .project{border:2px dashed var(--taupe);border-radius:12px;padding:22px 20px;text-align:center}
+  .project h3{color:var(--teal);font-size:20px;margin-bottom:8px}
+  .tag{display:inline-block;background:#e8f0ed;color:var(--sage-dark);border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+
+  .recs{background:#f4f1ed}
+  .recs .arrow{color:var(--teal)}
+  .quotes{gap:20px;padding-bottom:4px}
+  figure{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border-radius:12px;padding:22px;border-top:6px solid var(--sage)}
+  blockquote{font-size:15px}
+  .count{text-align:center;margin-top:14px;color:#666;font-size:14px}
+  figcaption{margin-top:18px;font-size:14px;color:#666}
+  figcaption strong{display:block;color:var(--teal);font-size:16px}
+  .center{text-align:center}
+
+  .contact{background:var(--taupe)}
+  .contact .wrap{max-width:860px}
+  .contact h2{text-align:left}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:40px}
+  label{display:block;font-size:19px;margin-bottom:10px}
+  input,textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:16px;font:17px Roboto,system-ui,sans-serif}
+  textarea{min-height:220px;resize:vertical}
+  .full{grid-column:1/-1}
+  .trap{position:absolute;left:-9999px}
+  #status{margin-top:16px;font-weight:500;min-height:1.5em}
+  .direct{margin-top:32px;text-align:center}
+  footer{background:var(--teal);color:#cfdedc;text-align:center;padding:28px;font-size:14px}
+
+  :focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .card{flex-basis:100%}
+    figure{flex-basis:100%}
+    .recs .carousel{flex-wrap:wrap;justify-content:center}
+    .recs .track{flex-basis:100%;order:-1}
+    .recs .arrow{display:block}
+    .arrow{display:none}
+  }
+  @media (max-width:760px){
+    .hero-grid,form{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){.overlay{font-size:14px;gap:8px;padding:16px 16px 40px}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">Nate Park</a>
+  <nav>
+    <a href="#career">Career</a>
+    <a href="#projects">AI Projects</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+<div class="wrap">
+  <div class="hero-grid">
+  <div class="intro">
+    <p class="eyebrow">Hi, I'm</p>
+    <h1>Nathanael<br>Park</h1>
+    <p class="lede">Senior Automation Engineer with 10+ years in SaaS, now building with AI.</p>
+    <p class="lede open">Open to automation and AI engineering roles.</p>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+  <div class="panels" aria-hidden="true">
+    <!-- Testing -->
+    <svg viewBox="-6 68 162 216" preserveAspectRatio="xMidYMid slice">
+      <rect x="-10" width="170" height="360" fill="#3d7563"/>
+      <rect x="-10" y="270" width="170" height="90" fill="#22343a"/>
+      <rect x="18" y="80" width="114" height="150" rx="10" fill="#eef4f1"/>
+      <g fill="none" stroke="#669b87" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 112l8 8 14-16"/><path d="M32 152l8 8 14-16"/><path d="M32 192l8 8 14-16"/>
+      </g>
+      <g stroke="#b9c9c4" stroke-width="8" stroke-linecap="round"><path d="M66 113h50M66 153h36M66 193h46"/></g>
+      <rect x="68" y="230" width="14" height="40" fill="#b9c9c4"/>
+      <rect x="40" y="268" width="70" height="8" rx="4" fill="#b9c9c4"/>
+    </svg>
+    <!-- Pipelines -->
+    <svg viewBox="-9 38 168 224" preserveAspectRatio="xMidYMid slice">
+      <rect x="-10" width="170" height="360" fill="#2b666c"/>
+      <g fill="none" stroke="#8fb9ba" stroke-width="8"><path d="M75 0v70q0 25-30 40t-30 45v30q0 30 60 55t60 55v65"/></g>
+      <g fill="#8fd0b5"><circle cx="75" cy="60" r="18"/><circle cx="15" cy="170" r="14"/><circle cx="75" cy="240" r="18"/></g>
+      <circle cx="135" cy="325" r="14" fill="#f0c36d"/>
+      <g fill="none" stroke="#173d42" stroke-width="5" stroke-linecap="round"><path d="M67 60l6 6 11-13M67 240l6 6 11-13"/></g>
+      <g fill="#fff" opacity=".7"><circle cx="30" cy="40" r="2"/><circle cx="122" cy="120" r="2"/><circle cx="105" cy="170" r="1.5"/><circle cx="35" cy="300" r="2"/></g>
+    </svg>
+    <!-- AI -->
+    <svg viewBox="0 80 150 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="150" height="360" fill="#cfa180"/>
+      <circle cx="75" cy="180" r="92" fill="#e9d2a8"/>
+      <g stroke="#173d42" stroke-width="3" fill="none"><path d="M75 180L35 125M75 180l45-50M75 180l-50 45M75 180l42 52M35 125l85 5M25 225l92 7M75 180V85"/></g>
+      <g fill="#173d42"><circle cx="35" cy="125" r="10"/><circle cx="120" cy="130" r="10"/><circle cx="25" cy="225" r="10"/><circle cx="117" cy="232" r="10"/><circle cx="75" cy="85" r="8"/></g>
+      <circle cx="75" cy="180" r="24" fill="#fff"/>
+      <path d="M75 166q3 11 14 14q-11 3-14 14q-3-11-14-14q11-3 14-14z" fill="#e0a13c"/>
+      <path d="M0 330q75-30 150 0v30H0z" fill="#aebbd6"/>
+    </svg>
+    <!-- Growth -->
+    <svg viewBox="0 48 150 200" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e9b76"/><stop offset=".7" stop-color="#e8ec9d"/></linearGradient></defs>
+      <rect width="150" height="360" fill="url(#sky)"/>
+      <path d="M0 280q70-45 150-20v100H0z" fill="#63a89a"/>
+      <path d="M72 290q8-80 0-130" stroke="#7d8a46" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M74 215q22-6 34-30M73 190q-22-4-32-26" stroke="#7d8a46" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g fill="#2b7a78"><circle cx="72" cy="105" r="52"/><circle cx="35" cy="145" r="32"/><circle cx="115" cy="160" r="34"/></g>
+      <g fill="#368f86"><circle cx="92" cy="90" r="30"/><circle cx="50" cy="120" r="26"/></g>
+    </svg>
+  </div>
+  </div>
+  <ul class="stats">
+    <li><strong>10+ yrs</strong>in SaaS quality and automation</li>
+    <li><strong>889 &rarr; &lt;10</strong>unknown pipeline failures</li>
+    <li><strong>50%</strong>faster environment setup</li>
+    <li><strong>10+ hrs</strong>of test run time removed</li>
+  </ul>
+</div>
+</section>
+
+<section class="dark" id="career">
+  <div class="wrap">
+    <div class="title-row">
+      <h2>Career so far</h2>
+      <span class="tip">
+        <button type="button" aria-describedby="tipText" aria-label="How to use the cards">
+          <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M13 30a11 11 0 0 1-1-22 13 13 0 0 1 24-1 11.5 11.5 0 0 1 0 23z" fill="#fff"/><text x="24" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="#173d42">?</text></svg>
+        </button>
+        <span class="bubble" role="tooltip" id="tipText">Hover over a card (or tap it) to see the highlights</span>
+      </span>
+    </div>
+    <div class="carousel">
+      <button class="arrow" id="prev" aria-label="Previous roles">&#8249;</button>
+      <div class="track" id="track"></div>
+      <button class="arrow" id="next" aria-label="Next roles">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 style="color:var(--teal)">AI projects</h2>
+    <div class="grid">
+      <div class="project"><span class="tag">Coming soon</span><h3>Project one</h3><p>An AI build I can share is on the way.</p></div>
+      <div class="project"><span class="tag">Coming soon</span><h3>Project two</h3><p>An AI build I can share is on the way.</p></div>
+      <div class="project"><span class="tag">Coming soon</span><h3>Project three</h3><p>An AI build I can share is on the way.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="recs" id="recommendations">
+  <div class="wrap">
+    <h2 style="color:var(--teal)">What people say</h2>
+    <div class="carousel">
+      <button class="arrow" aria-label="Previous recommendations">&#8249;</button>
+      <div class="track quotes">
+      <figure><blockquote>&ldquo;As an automation engineer, he has a rare ability to translate complex technical and functional requirements into reliable, maintainable test frameworks. &hellip; Nate makes complex automation look effortless, brings a positive problem-solving mindset to every project, and is a true force multiplier for any QA or engineering team.&rdquo;</blockquote>
+        <figcaption><strong>Neha Chau</strong>Senior Manager, Quality Assurance Engineering at Workday &middot; 2026</figcaption></figure>
+      <figure><blockquote>&ldquo;Nate has always showed up to learn, ask the right questions, and make our product better. &hellip; His attention to detail is unmatched!&rdquo;</blockquote>
+        <figcaption><strong>Ashley Villarama</strong>Senior Quality Assurance Engineer at Workday &middot; 2026</figcaption></figure>
+      <figure><blockquote>&ldquo;Nate is a superstar. He's always the one to jump in on a task nobody else wants to do, or to test out a new feature nobody else wants to test. &hellip; He picked up new topics quick and just ran with them, he's the kind of person you only need to explain things to once.&rdquo;</blockquote>
+        <figcaption><strong>Joseph Edgar</strong>Sr Principle Automation Architect at Workday &middot; 2026</figcaption></figure>
+      <figure><blockquote>&ldquo;Nate is unusually precise: his observations, questions, and feedback were specific, well timed, and useful. He did not just catch gaps in tests; he helped the team see where a feature would be unclear or brittle before it shipped.&rdquo;</blockquote>
+        <figcaption><strong>Ravi Madhok</strong>Principal Product Manager at Workday &middot; 2026</figcaption></figure>
+      <figure><blockquote>&ldquo;Nate combines top-tier technical expertise with a relentless work ethic. He approaches complex engineering problems with incredible clarity, designing scalable, efficient solutions while ensuring no detail is overlooked.&rdquo;</blockquote>
+        <figcaption><strong>Kyung Suh</strong>Senior Software Engineer at Workday &middot; 2026</figcaption></figure>
+      <figure><blockquote>&ldquo;Nate&rsquo;s bottomless knowledge of test structure best practices, sage wisdom and patience during sometimes very trying bug triages, and dozens ideas for WATs QOL features will be sorely missed.&rdquo;</blockquote>
+        <figcaption><strong>Andrew Sansom</strong>Software Application Engineer at Workday &middot; 2026</figcaption></figure>
+      <figure><blockquote>&ldquo;He doesn't just inform, he teaches the requirements and their impact to correctly test the feature. &hellip; Nate also excels in comprehensive testing; he thinks ahead to the impact and customer comprehension of the change.&rdquo;</blockquote>
+        <figcaption><strong>Elaine Nowak</strong>Director, Product Management for Financial Aid &amp; Student Financials at Workday &middot; 2017</figcaption></figure>
+      <figure><blockquote>&ldquo;Nate was extremely focused and applied his knowledge by thoroughly testing the refactor and finding other related bugs &hellip; I have not been more impressed by any other associate QA engineer.&rdquo;</blockquote>
+        <figcaption><strong>Jerry Arnold</strong>QA Manager, Student Records at Workday &middot; 2017</figcaption></figure>
+      <figure><blockquote>&ldquo;Nate reviewed our testing scripts in a thorough and thoughtful manner and played a critical role in helping us raise our standards for the product knowledge transfer. He was timely, helpful and proactive.&rdquo;</blockquote>
+        <figcaption><strong>Josh Coffin</strong>Product Manager at Workday &middot; 2017</figcaption></figure>
+      <figure><blockquote>&ldquo;He is always happy and available to answer questions or teach new skills, and goes far beyond the minimum requirements. Not only that, he considers how to improve the current processes we have.&rdquo;</blockquote>
+        <figcaption><strong>Elena Zhang</strong>Associate Quality Assurance Engineer at Workday &middot; 2017</figcaption></figure>
+      <figure><blockquote>&ldquo;His work ethic is outstanding. He requires very little supervision and I know that if I give him a task, he will complete it on or before the deadline. &hellip; It is rare to find someone with such great work ethic, analytical acumen, and character.&rdquo;</blockquote>
+        <figcaption><strong>Ryan Theimer</strong>Programmer Analyst, Sr. at Pacific Gas and Electric Company &middot; 2015</figcaption></figure>
+      </div>
+      <button class="arrow" aria-label="Next recommendations">&#8250;</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Have a project in mind? Let&rsquo;s connect.</h2>
+    <form id="form" action="https://formspree.io/f/mvkryrbq" method="POST">
+      <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="full"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me about the role" required></textarea></div>
+      <input type="hidden" name="_subject" value="New message from your hire-me page">
+      <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full center">
+        <button class="btn" type="submit" id="send">Send message</button>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+    <p class="direct">Or reach me at <a href="mailto:park.nate@gmail.com">park.nate@gmail.com</a> &middot;
+      <a href="https://www.linkedin.com/in/nathanael-park-25935641/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+
+<footer>&copy; 2026 Nathanael Park</footer>
+
+<script>
+const roles = [
+  ["Senior Automation Engineer","Workday · Apr 2024 – Nov 2026",[
+    "Championed “Automation First” across four Student teams",
+    "Piloted test-case limits, later adopted by all Higher Ed teams",
+    "Built hackathon tools picked up across the organization",
+    "Cut over 10 hours of test run time"]],
+  ["Automation Engineer","Workday · Aug 2021 – Apr 2024",[
+    "Helped pilot Impact Analysis: commits went from hours to seconds for 90% of changes",
+    "Cut average patch queue time from 10+ hours to 7.9",
+    "Taught 40+ hours of “QA Path to Automation” workshops"]],
+  ["Quality Assurance Engineer","Workday · Apr 2019 – Jul 2021",[
+    "Halved environment setup time, 20 to 10 minutes",
+    "Cut unknown pipeline failures from 889 to under 10",
+    "Raised average pass rate by about 10%",
+    "Finished a test framework migration in 5 months"]],
+  ["Sr. Associate QA Engineer","Workday · May 2017 – Apr 2019",[
+    "Owned features that took a customer live on Workday Student in 2018",
+    "Regression tested Student Financials and Financial Aid",
+    "Presented Student Financials to 25+ developers"]],
+  ["Associate QA Engineer","Workday · Feb 2016 – May 2017",[
+    "Tested Workday Student on desktop and mobile",
+    "Wrote documentation and tutorials for new QA hires",
+    "Tested XML messages with SoapUI-Pro"]],
+  ["IT Analyst","PG&E · Jun 2015 – Feb 2016",[
+    "Presented operations data on the Computing Services dashboard",
+    "Automated SQL queries to identify trends",
+    "Built monthly and ad-hoc reports"]]
+];
+
+// One drawing per role, in the same order as the list above
+const art = [
+  // Automation first: a rocket launch
+  `<rect width="400" height="400" fill="#1f5a63"/>
+   <g fill="#fff"><circle cx="60" cy="60" r="3"/><circle cx="330" cy="90" r="4"/><circle cx="90" cy="180" r="2"/><circle cx="320" cy="220" r="3"/><circle cx="270" cy="40" r="2"/></g>
+   <path d="M200 50q58 55 45 160h-90q-13-105 45-160z" fill="#eef4f1"/>
+   <circle cx="200" cy="130" r="24" fill="#7cc3cc" stroke="#173d42" stroke-width="8"/>
+   <path d="M156 165l-42 62 45-10zM244 165l42 62-45-10z" fill="#e58b7b"/>
+   <path d="M172 215h56l-10 45-18 40-18-40z" fill="#f0c36d"/>
+   <g fill="#cfe3e0"><circle cx="90" cy="360" r="60"/><circle cx="170" cy="345" r="50"/><circle cx="245" cy="355" r="62"/><circle cx="330" cy="365" r="55"/><rect y="360" width="400" height="40"/></g>`,
+  // Impact analysis: run only the tests a change touches
+  `<rect width="400" height="400" fill="#9a4a46"/>
+   <g stroke="#d9968c" stroke-width="6" fill="none"><path d="M200 70L110 160M200 70L290 160M110 160L65 260M110 160L155 260M290 160L245 260M290 160L335 260"/></g>
+   <path d="M200 70L110 160L155 260" stroke="#ffd98a" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <g fill="#d9968c"><circle cx="290" cy="160" r="22"/><circle cx="65" cy="260" r="22"/><circle cx="245" cy="260" r="22"/><circle cx="335" cy="260" r="22"/></g>
+   <g fill="#ffd98a"><circle cx="200" cy="70" r="28"/><circle cx="110" cy="160" r="28"/><circle cx="155" cy="260" r="28"/></g>
+   <path d="M143 260l9 9 17-19" stroke="#64202a" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <path d="M330 40l-35 55h25l-12 45 45-62h-27l18-38z" fill="#fff"/>`,
+  // Root-cause analysis: a bug under the magnifying glass
+  `<rect width="400" height="400" fill="#4b4fa0"/>
+   <g stroke="#8d9be8" stroke-width="10" stroke-linecap="round" opacity=".6"><path d="M35 60h90M35 95h55M285 290h80M305 325h60M40 290h50"/></g>
+   <path d="M245 235l80 80" stroke="#201c45" stroke-width="34" stroke-linecap="round"/>
+   <circle cx="180" cy="170" r="112" fill="#e4e8fb" stroke="#201c45" stroke-width="18"/>
+   <g stroke="#201c45" stroke-width="9" stroke-linecap="round" fill="none"><path d="M145 150l-35-22M140 180h-42M145 210l-35 24M215 150l35-22M220 180h42M215 210l35 24M168 112l-16-24M192 112l16-24"/></g>
+   <ellipse cx="180" cy="185" rx="42" ry="56" fill="#e5675a"/>
+   <circle cx="180" cy="128" r="24" fill="#201c45"/>
+   <path d="M180 145v95" stroke="#201c45" stroke-width="5"/>`,
+  // Student Financials: a campus and its coins
+  `<rect width="400" height="400" fill="#cfa180"/>
+   <circle cx="200" cy="150" r="140" fill="#e9d2a8"/>
+   <path d="M70 140l130-80 130 80z" fill="#8a5d43"/>
+   <rect x="85" y="140" width="230" height="20" fill="#6d4733"/>
+   <g fill="#fff8ee"><rect x="100" y="160" width="28" height="110"/><rect x="157" y="160" width="28" height="110"/><rect x="215" y="160" width="28" height="110"/><rect x="272" y="160" width="28" height="110"/></g>
+   <rect x="80" y="270" width="240" height="20" fill="#6d4733"/>
+   <rect y="290" width="400" height="110" fill="#8a5d43"/>
+   <g fill="#f0c36d" stroke="#a8741f" stroke-width="4"><ellipse cx="335" cy="290" rx="34" ry="11"/><ellipse cx="335" cy="274" rx="34" ry="11"/><ellipse cx="335" cy="258" rx="34" ry="11"/></g>`,
+  // Manual testing on desktop and mobile
+  `<rect width="400" height="400" fill="#4f9a7a"/>
+   <rect x="55" y="85" width="240" height="165" rx="14" fill="#173d42"/>
+   <rect x="70" y="100" width="210" height="135" fill="#eef4f1"/>
+   <path d="M30 265h290l-18 24H48z" fill="#cfe3e0"/>
+   <g stroke="#669b87" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M92 135l9 9 16-18M92 180l9 9 16-18"/></g>
+   <g stroke="#b9c9c4" stroke-width="10" stroke-linecap="round"><path d="M138 137h105M138 182h75"/></g>
+   <rect x="262" y="140" width="92" height="170" rx="16" fill="#173d42"/>
+   <rect x="272" y="156" width="72" height="132" fill="#fff"/>
+   <circle cx="308" cy="218" r="26" fill="#a9d6a0"/>
+   <path d="M296 218l9 10 17-19" stroke="#2b6257" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+  // PG&E: operations dashboard and power
+  `<rect width="400" height="400" fill="#56748c"/>
+   <rect x="45" y="70" width="310" height="220" rx="14" fill="#eef3f7"/>
+   <g fill="#9fb6c9"><rect x="75" y="200" width="34" height="65"/><rect x="125" y="165" width="34" height="100"/><rect x="175" y="185" width="34" height="80"/><rect x="225" y="130" width="34" height="135"/></g>
+   <path d="M75 170l67-38 50 20 70-55 45 10" stroke="#2c4256" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="325" cy="262" r="50" fill="#f0c36d"/>
+   <path d="M333 228l-30 40h20l-8 30 32-44h-21z" fill="#2c4256"/>
+   <rect y="335" width="400" height="65" fill="#2c4256"/>`
+];
+
+const track = document.getElementById("track");
+roles.forEach(([title, when, points], i) => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.tabIndex = 0;
+  card.innerHTML = `
+    <svg viewBox="0 0 400 400" aria-hidden="true">${art[i]}</svg>
+    <div class="overlay">${points.map(p => `<p>${p}</p>`).join("")}</div>
+    <div class="caption"><strong>${title}</strong><span>${when}</span></div>`;
+  card.addEventListener("click", () => card.classList.toggle("show"));
+  track.append(card);
+});
+
+document.querySelectorAll(".carousel").forEach(c => {
+  const [prev, next] = c.querySelectorAll(".arrow"), t = c.querySelector(".track");
+  const page = dir => t.scrollBy({left: dir * (t.clientWidth + parseFloat(getComputedStyle(t).columnGap))});
+  prev.onclick = () => page(-1);
+  next.onclick = () => page(1);
+  const update = () => {
+    prev.disabled = t.scrollLeft < 5;
+    next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 5;
+    if (t.classList.contains("quotes")) {
+      const box = t.getBoundingClientRect();
+      const seen = [...t.children].flatMap((f, i) => {
+        const r = f.getBoundingClientRect();
+        return r.left >= box.left - 5 && r.right <= box.right + 5 ? [i + 1] : [];
+      });
+      if (seen.length) document.getElementById("count").textContent =
+        (seen.length > 1 ? seen[0] + "–" + seen.at(-1) : seen[0]) + " of " + t.children.length;
+    }
+  };
+  t.addEventListener("scroll", update);
+  addEventListener("resize", update);
+  update();
+});
+
+const form = document.getElementById("form"), statusLine = document.getElementById("status"), send = document.getElementById("send");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  send.disabled = true;
+  statusLine.textContent = "Sending…";
+  try {
+    const res = await fetch(form.action, {method: "POST", body: new FormData(form), headers: {Accept: "application/json"}});
+    if (res.ok) {
+      form.reset();
+      statusLine.textContent = "Thanks! Your message was sent.";
+    } else if (res.status === 403) {
+      form.submit(); // Formspree wants its own spam check: hand over to its page
+    } else {
+      statusLine.textContent = "That didn't send. Please email park.nate@gmail.com.";
+    }
+  } catch {
+    statusLine.textContent = "That didn't send. Check your connection, or email park.nate@gmail.com.";
+  }
+  send.disabled = false;
+});
+</script>
+</body>
+</html>
